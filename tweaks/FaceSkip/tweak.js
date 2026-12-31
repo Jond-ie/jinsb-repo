@@ -12,7 +12,8 @@ function reasonToStay(manager) {
   if (pref("notifications")) {
     const page = screen.mainPageContentViewController(), combined = page && page.combinedListViewController();
     const list = combined && combined.call("valueForKey:", "_structuredListViewController");
-    if (list && list.hasVisibleContent()) return "notifications";
+    // hasVisibleContent can miss new notifications until the older ones are scrolled into view, the count doesn't.
+    if (Number(screen.visibleNotificationCount()) > 0 || (list && list.hasVisibleContent())) return "notifications";
   }
   if (pref("media") && (screen.isShowingMediaControls() || cls("SBMediaController").sharedInstance().isPlaying())) return "media";
   if (pref("flashlight") && Number(cls("SBUIFlashlightController").sharedInstance().level()) > 0) return "flashlight";
