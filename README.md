@@ -97,6 +97,17 @@ Removes the glass behind the dock. The icons stay where they are, and it works t
 
 Swiping on the Lock Screen no longer opens the camera. The camera button still works. I tested it on an iPhone 17e with iOS 27.0.1.
 
+## AppData
+
+Hold an app icon and pick AppData, or swipe up on the icon. You can turn off either one.
+
+- **More Info** shows the version, build, size, URL schemes and background modes, and the paths of the app, data and app group folders. You can copy them.
+- **Edit Badge** sets the number on the icon until the app changes it again.
+- **Clear Caches** deletes the app's caches and temporary files. It asks first, and documents and logins stay. Close the app before you use it.
+- **App Settings, iPhone Storage and App Store Page** take you straight there.
+
+It can't offload or reset an app. The idea is from [AppData](https://github.com/FouadRaheb/AppData) by Fouad Raheb, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Contributing
 
 I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.

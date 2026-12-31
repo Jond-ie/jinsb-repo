@@ -1,5 +1,9 @@
 # Changelog
 
+## AppData 1.1.1
+
+First release. Hold an app icon or swipe up on it to see the app's details and folders, copy the bundle ID, change the badge, clear caches, or open its settings or App Store page. The idea is from AppData by Fouad Raheb. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Floating Dock 1.1.0
 
 First release. It adds a divider, recent apps and the App Library to the Home Screen dock, like on an iPad, and the dock can hold up to six apps. The idea is from FloatingDockXVI by nahtedetihw. I tested it on an iPhone 17e with iOS 27.0.1.

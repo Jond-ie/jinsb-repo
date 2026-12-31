@@ -37,6 +37,7 @@ node tests/DottoPlus.test.js
 node tests/FloatingDock.test.js
 node tests/NoDockBackground.test.js
 node tests/NoCameraSwipe.test.js
+node tests/AppData.test.js
 ```
 
 The tests run the scripts against a fake SpringBoard, so they can't tell you if something works on a phone. To try it on yours, serve the build and add `http://<your computer>:8027` in jinsb under Sources:
