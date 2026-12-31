@@ -10,10 +10,11 @@ function reasonToStay(manager) {
   const screen = manager.coverSheetViewController();
   if (!screen || !screen.isMainPageVisible()) return "not on the main page";
   if (pref("notifications")) {
+    // hasVisibleContent can miss new notifications until the older ones are scrolled into view, the count doesn't.
+    if (Number(screen.visibleNotificationCount()) > 0) return "notifications";
     const page = screen.mainPageContentViewController(), combined = page && page.combinedListViewController();
     const list = combined && combined.call("valueForKey:", "_structuredListViewController");
-    // hasVisibleContent can miss new notifications until the older ones are scrolled into view, the count doesn't.
-    if (Number(screen.visibleNotificationCount()) > 0 || (list && list.hasVisibleContent())) return "notifications";
+    if (list && list.hasVisibleContent()) return "notifications";
   }
   if (pref("media") && (screen.isShowingMediaControls() || cls("SBMediaController").sharedInstance().isPlaying())) return "media";
   if (pref("flashlight") && Number(cls("SBUIFlashlightController").sharedInstance().level()) > 0) return "flashlight";
