@@ -19,6 +19,7 @@ function world(prefs = {}, state = {}) {
   };
   const manager = { coverSheetViewController: () => state.noScreen ? null : {
     isMainPageVisible: () => !state.camera, isShowingMediaControls: () => !!state.controls,
+    visibleNotificationCount: () => state.count || 0,
     mainPageContentViewController: () => ({ combinedListViewController: () => ({ call: (s, k) => { assert.equal(s + k, "valueForKey:_structuredListViewController"); return { hasVisibleContent: () => !!state.notes }; } }) }),
   } };
   const env = { cls: n => { assert(classes[n], n); return classes[n]; }, pref: k => w.prefs[k], log: () => {}, onPrefs: f => { w.changed = f; }, onSwitch: f => { w.turn = f; }, after: (s, f) => { w.start = f; },
@@ -30,7 +31,8 @@ function world(prefs = {}, state = {}) {
 assert.equal(world().match(), 3);
 for (const other of [0, 1, 3, 4]) assert.equal(world().match(other), other);           // anything else is left alone
 for (const state of [{ standby: true }, { noScreen: true }, { camera: true }, { notes: true }, { playing: true }, { controls: true }]) assert.equal(world({}, state).match(), 2, JSON.stringify(state));
-assert.equal(world({ notifications: false }, { notes: true }).match(), 3);
+assert.equal(world({}, { count: 1 }).match(), 2, "new notifications");            // iOS can report no visible content for these
+assert.equal(world({ notifications: false }, { notes: true, count: 1 }).match(), 3);
 assert.equal(world({ media: false }, { playing: true, controls: true }).match(), 3);
 assert.equal(world({}, { light: 2 }).match(), 3);
 assert.equal(world({ flashlight: true }, { light: 2 }).match(), 2);
