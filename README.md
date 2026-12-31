@@ -1,0 +1,86 @@
+# Tweaks for jinsb
+
+Script tweaks for [jinsb](https://github.com/34306/jinsb) by 34306, which runs tweaks in SpringBoard on iOS 27.0 to 27.2.1.
+
+Everything here is open source, and [pull requests are welcome](#contributing).
+
+## Install
+
+In jinsb, open Sources and add:
+
+```
+https://jond-ie.github.io/jinsb-repo
+```
+
+After updating a tweak, close jinsb in the app switcher, open it and tap Inject. Until then the old version keeps running.
+
+## Triggr Lite
+
+A smaller version of [Triggr](https://jond-ie.github.io/repo/triggr/), rewritten for jinsb. It runs an action when you press a button.
+
+| Trigger | Presses |
+|---|---|
+| Action button | once, twice, hold |
+| Lock button | once, twice, three times, hold |
+| Lock + volume | Up, Down |
+| Volume buttons | Up, Down, hold, Up then Down, Down then Up |
+
+Actions:
+
+- Home Screen, App Switcher, Control Center, Notification Center, Spotlight, Siri, Reachability
+- Apple Pay, Camera Control, Camera, Screenshot, Lock, Power Off Slider, Flashlight, Silent Mode, Rotation Lock
+- Wi-Fi, Bluetooth, Airplane Mode, Do Not Disturb, Low Power Mode, Dark Mode, Keep Screen Awake
+- Volume, brightness, media controls, AirPlay, answer or end a call
+- Open an app or URL, go to the last app, quit the current app, close background apps
+
+A button with nothing assigned goes to iOS. So do Emergency SOS, the volume buttons in Camera or while a call rings, and the lock button while Apple Pay waits for a double press.
+
+The Camera Control action clicks the button for you. It only works if the iPhone has Camera Control or iOS has been set to think so through MobileGestalt.
+
+There is no Cellular Data or Auto-Brightness toggle, because jinsb scripts can't call C functions.
+
+I tested it on an iPhone 17e with iOS 27.0.1. I haven't tested the Camera Control action yet.
+
+## PullOver Pro
+
+Pull an app over the one you are using, from a handle at the edge of the screen. It is [PullOver Pro](https://github.com/Jond-ie/pulloverpro) by c1d3r (Will Smillie), rewritten as a script for jinsb.
+
+- **Tap or pull the handle** to bring the app in. Tap it again or push the app back to close it.
+- **Hold the handle** for QuickSwitch, with your recent apps or favorites. Slide to an app and let go to pull it over, or drop it in the middle of the screen to open it full screen.
+- **Drag the handle up or down** to move it.
+
+It closes when you lock the phone, go home, or open Control Center or Notification Center. An app that is already on screen can't be pulled over. It doesn't work on iPhone Duo.
+
+I tested it on an iPhone 17e with iOS 27.0.1.
+
+## FaceSkip
+
+Face ID opens the phone without a swipe. You can also make the unlock animation up to three times as fast.
+
+The Lock Screen stays when you have notifications, when media plays, and in StandBy. The first two are optional, and it can also stay while the flashlight is on.
+
+I tested it on an iPhone 17e with iOS 27.0.1.
+
+## Bounce It!
+
+Apps bounce as they open and close. The original is by [Jake James](https://github.com/jakeajames), and this version is written from scratch. The app switcher keeps its own animations. You can set the damping, and a lower value bounces more.
+
+If you close jinsb, the bounce stays until the next respring. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## Contributing
+
+I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.
+
+You can also help by testing. I haven't checked Triggr Lite's Camera Control action or iOS 27.2.1 yet. [Open an issue](https://github.com/Jond-ie/jinsb-repo/issues/new/choose) with what worked and what didn't. I review and test every pull request before it goes out, and I credit you in the changelog.
+
+## Bugs
+
+[Open an issue](https://github.com/Jond-ie/jinsb-repo/issues/new/choose) for any tweak on this page, with the lines from jinsb's Log tab that name it. If SpringBoard crashes, all tweaks are gone until you tap Inject again.
+
+Problems with jinsb itself go to [34306/jinsb](https://github.com/34306/jinsb/issues). For questions, DM me on [X](https://x.com/Jond_ie). There is also a [Discord](https://discord.gg/PGwp7q2xW2) you can request to join, but I answer on X.
+
+For jailbroken iPhones, the full versions are in [my Sileo repo](https://jond-ie.github.io/repo/).
+
+## License
+
+[GPL-3.0](LICENSE). PullOver Pro is copyright c1d3r (Will Smillie), with changes by Jond_ie.
