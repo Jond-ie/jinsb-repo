@@ -77,6 +77,12 @@ If you close jinsb, bars that are already hidden can stay hidden until the next 
 
 Hides the flashlight and camera buttons on the Lock Screen. I tested it on an iPhone 17e with iOS 27.0.1.
 
+## dotto+
+
+Shows a dot instead of the number on app and folder badges. The dot takes its color from the app's icon, or you can pick one. You can also set the size.
+
+The original is by ConorTheDev and Mirac, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Contributing
 
 I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.

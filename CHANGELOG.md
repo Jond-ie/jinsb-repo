@@ -1,5 +1,9 @@
 # Changelog
 
+## dotto+ 1.2.0
+
+First release. It shows a dot in the color of the app instead of the number on its badge. The original is by ConorTheDev and Mirac. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## No Home Bar 1.1.0
 
 First release. It hides the home indicator in apps and on the Lock Screen. I tested it on an iPhone 17e with iOS 27.0.1.
