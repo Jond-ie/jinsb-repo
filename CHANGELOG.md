@@ -1,5 +1,17 @@
 # Changelog
 
+## Floating Dock 1.1.0
+
+First release. It adds a divider, recent apps and the App Library to the Home Screen dock, like on an iPad, and the dock can hold up to six apps. The idea is from FloatingDockXVI by nahtedetihw. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No Dock Background 1.0.0
+
+First release. It removes the glass behind the dock. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No Camera Swipe 1.0.0
+
+First release. Swiping on the Lock Screen no longer opens the camera. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## dotto+ 1.2.0
 
 First release. It shows a dot in the color of the app instead of the number on its badge. The original is by ConorTheDev and Mirac. I tested it on an iPhone 17e with iOS 27.0.1.

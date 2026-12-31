@@ -83,6 +83,20 @@ Shows a dot instead of the number on app and folder badges. The dot takes its co
 
 The original is by ConorTheDev and Mirac, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
 
+## Floating Dock
+
+The Home Screen dock, laid out like the one on an iPad. It holds up to six apps, then a divider, your recent apps and the App Library. You can choose how many recent apps it shows, or turn off the divider and the App Library.
+
+While you move icons, only your own dock apps are there. It stays on the Home Screen and doesn't show up in apps. The idea is from FloatingDockXVI by nahtedetihw, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No Dock Background
+
+Removes the glass behind the dock. The icons stay where they are, and it works together with Floating Dock. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No Camera Swipe
+
+Swiping on the Lock Screen no longer opens the camera. The camera button still works. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Contributing
 
 I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.
