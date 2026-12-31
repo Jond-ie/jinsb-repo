@@ -13,6 +13,7 @@ function world(prefs = {}, opts = {}) {
     const props = {}, o = { kind, props, subviews: [] };
     const call = (sel, ...a) => {
       messages++;
+      if (w.during && messages === w.during.message) { const f = w.during.f; w.during = null; f(); }       // a hook that fires while a script waits
       const colons = (sel.match(/:/g) || []).length; assert.equal(a.length, colons, sel + " argument count");
       a.forEach(x => { if (x === undefined || Number.isNaN(x)) assert.fail(sel + " got " + x); });
       if (sel in own) return own[sel](...a);
@@ -31,7 +32,9 @@ function world(prefs = {}, opts = {}) {
     return new Proxy({}, { get: (_, k) => k === "__o" ? o : k === "call" ? call : typeof k === "string" ? (...a) => call(k.replace(/_/g, (m, i) => i ? ":" : m), ...a) : undefined });
   }
   const scene = app => { const s = { fg: opts.foreground || false }; const settings = () => obj("settings", { isForeground: () => s.fg, mutableCopy: () => { const c = obj("mutable"); return c; } });
-    const made = obj("scene", { isValid: () => !w.dead, contentState: () => w.drawn === false ? 1 : 2, settings, "updateSettings:withTransitionContext:": m => { assert(!w.dead, "a dead scene"); s.fg = m.__o.props.foreground; w.updates.push([app, s.fg]); }, uiPresentationManager: () => obj("manager", { "createPresenterWithIdentifier:": () => w.presenter = obj("presenter", { activate: () => { w.live = app; }, deactivate: () => { w.live = null; }, invalidate: () => { w.invalidated = true; }, presentationView: () => opts.noView ? null : w.hostView = obj("hostView"), presentationContext: () => obj("context", { mutableCopy: () => obj("context") }) }) }) }); made.setApp_(app); return made; };
+    const made = obj("scene", { isValid: () => !w.dead, contentState: () => w.drawn === false ? 1 : 2, settings, "updateSettings:withTransitionContext:": m => { assert(!w.dead, "a dead scene"); s.fg = m.__o.props.foreground; w.updates.push([app, s.fg]); }, uiPresentationManager: () => obj("manager", { "createPresenterWithIdentifier:": name => { if (w.names.has(name)) { w.crashed = true; throw new Error("name in use"); } w.names.add(name); return w.presenter = obj("presenter", { activate: () => { w.live = app; }, deactivate: () => { w.live = null; }, invalidate: () => { w.invalidated = true; w.names.delete(name); }, presentationView: () => opts.noView ? null : w.hostView = obj("hostView"), presentationContext: () => obj("context", { mutableCopy: () => obj("context") }) }); } }) }); made.setApp_(app); return made; };
+  w.names = new Set();                      // presenters in use: iOS ends SpringBoard if one is made twice
+  w.sent = () => messages;
   w.keys = {};                              // the animations that hold the keyboard in place
   const keyLayer = obj("keyLayer", { "addAnimation:forKey:": (a, k) => { const v = a.__o.props; assert.equal(v.fromValue, v.toValue); assert.equal(v.removedOnCompletion, false); assert(v.duration > 1e6); w.keys[k.replace("pullover.transform.", "")] = v.toValue; }, "removeAnimationForKey:": k => { delete w.keys[k.replace("pullover.transform.", "")]; } });
   const keyWindow = obj("kw", { layer: () => keyLayer });
@@ -90,6 +93,24 @@ const pull = (w, x) => { w.act("pan", 1, { speed: [-500, 10] }); w.act("pan", 2,
 test("the app loads while it is dragged, the keyboard comes when it is let go", () => { const w = world(); pull(w, -60); w.wait(0.2); assert.equal(w.live, SMS); assert.equal(seen(w), 1); assert.equal(w.locks, 0); assert.deepEqual(w.keys, {}); w.act("pan", 3, { moved: [-250, 0] }); assert.equal(w.locks, 1); assert.deepEqual(w.keys, IN(1)); w.wait(1); assert.deepEqual(w.updates, [[SMS, true]]); });
 test("a drag that goes back sends the app back", () => { for (const end of [3, 4]) { const w = world(); pull(w, -60); w.wait(0.2); w.act("pan", end, { moved: [-60, 0] }); w.wait(1); assert.equal(w.live, null); assert.equal(w.locks, 0); assert.deepEqual(w.updates, [[SMS, true], [SMS, false]]); } });
 test("let go before loading began: a short pull never starts the app", () => { const w = world({}, { running: [] }); pull(w, -60); w.act("pan", 3, { moved: [-60, 0] }); w.wait(2); assert.deepEqual(w.launched, []); assert.equal(w.live, undefined); });
+// Something happens at every single message of a load or a close, as it can on a phone.
+const EVENTS = {
+  "let go, open": w => w.act("pan", 3, { moved: [-250, 0] }), "let go, back": w => w.act("pan", 3, { moved: [-60, 0] }), "cancelled": w => w.act("pan", 4, { moved: [-60, 0] }),
+  "tap": w => w.tap(), "tap twice": w => { w.tap(); w.tap(); }, "opened for real": w => w.front(SMS), "locked": w => w.lock(true), "switched off": w => w.turn(false), "setting": w => w.set("leftHanded", true), "home": w => w.home(),
+};
+const STARTS = { "drag": w => pull(w, -60), "tap": w => w.tap(), "closing": w => { w.tap(); w.wait(1); w.tap(); }, "drag back": w => { pull(w, -60); w.wait(0.2); w.act("pan", 3, { moved: [-60, 0] }); } };
+for (const [start, begin] of Object.entries(STARTS)) for (const [event, f] of Object.entries(EVENTS)) test(start + ", then at any moment: " + event, () => {
+  const plain = world(); begin(plain); const from = plain.sent(); plain.wait(1.2); const count = plain.sent() - from; assert(count > 5);
+  for (let i = 1; i <= count; i++) {
+    const w = world(), at = "message " + i + ": "; begin(w); w.during = { message: w.sent() + i, f: () => f(w) }; w.wait(6);
+    assert(!w.crashed, at + "SpringBoard ended"); assert(w.names.size <= 1, at + "two views");
+    if (event.startsWith("let go") || event === "cancelled") if (start === "drag") assert.equal(Math.abs(w.x), event === "let go, open" ? 340 : 0, at + "place");
+    if (start === "drag" && !event.startsWith("let go") && event !== "cancelled") w.act("pan", 4, { moved: [-60, 0] }), w.wait(2);       // the finger comes off in the end
+    const isOpen = Math.abs(w.x) > 1, live = w.names.size;
+    if (!isOpen) { assert.equal(live, 0, at + "left over"); assert.equal(w.locks, 0, at + "keyboard kept"); assert.deepEqual(w.keys, {}, at + "small keyboard"); if (w.updates.length && event !== "opened for real") assert.equal(w.updates.at(-1)[1], false, at + "left in the foreground"); }
+    else if (event !== "opened for real") { assert.equal(live, 1, at + "nothing in it"); assert.equal(seen(w), 1, at + "hidden"); assert.equal(w.locks, 1, at + "locks " + w.locks); }
+  }
+});
 test("moving the handle or pushing it out loads nothing", () => { const w = world(); w.act("pan", 1, { speed: [5, 400] }); w.act("pan", 2, { moved: [-40, -100] }); w.wait(0.2); w.act("pan", 3, { moved: [0, -100] }); w.act("pan", 1, { speed: [400, 0] }); w.act("pan", 2, { moved: [30, 0] }); w.wait(0.2); assert.equal(w.live, undefined); });
 test("drag up and down moves the handle and keeps the place", () => { const w = world(); w.act("pan", 1, { speed: [5, 400] }); w.act("pan", 3, { moved: [0, -100] }); assert.equal(Math.round(w.defaults.handleY), Math.round(844 * 0.6 - 100)); assert.equal(w.x + 0, 0); });
 test("left-handed mirrors", () => { const w = world({ leftHanded: true }); w.act("pan", 1, { speed: [500, 0] }); w.act("pan", 3, { moved: [250, 0] }); w.wait(1); assert.equal(w.x, 340); });

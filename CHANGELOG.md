@@ -1,5 +1,12 @@
 # Changelog
 
+## PullOver Pro 1.0.8
+
+- Fixed: 1.0.7 could respring the phone if you let go of the handle while the app was loading. If you have 1.0.7, update.
+- Fixed: in rare cases the keyboard stayed small after closing.
+
+I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## PullOver Pro 1.0.7
 
 - Fixed: the app flashed black for a moment each time you pulled it over. It was shown before it had drawn anything.

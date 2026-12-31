@@ -5,7 +5,7 @@
 // closed (only the handle on screen) and open. Every message to SpringBoard takes about a millisecond, so a drag
 // sends as few as it can.
 
-const VERSION = "1.0.7";
+const VERSION = "1.0.8";
 const MARGIN = 50;                          // what stays visible of the screen beside an open app
 const HANDLE = [80, 34];                    // its last 30 points are off the edge
 const ROW = HANDLE[1];                      // QuickSwitch: one app
@@ -47,8 +47,22 @@ function setForeground(scene, value) {
   if (value) settings.call("setOccluded:", false);
   scene.call("updateSettings:withTransitionContext:", settings, null);
 }
+// While a script waits for SpringBoard's answer, jinsb runs hooks that fire in the meantime inside that wait: a finger let
+// go while an app is being hosted would host it a second time. So hosting and its end happen one after the other.
+const steps = [];
+let busy = false, made = 0;
+function inTurn(step) {
+  steps.push(step);
+  if (busy) return;
+  busy = true;
+  while (steps.length) { try { steps.shift()(); } catch (e) { log("hosting", String(e)); } }
+  busy = false;
+}
 function stopHosting() {
   openId++;                                 // a wait for a scene ends here too
+  inTurn(unhost);
+}
+function unhost() {
   endKeyboard();
   const h = hosted; hosted = null;
   if (!h) return;
@@ -83,21 +97,24 @@ function fitKeyboard(window) {
   if (!hosted) return;
   window = window || keyboardWindow();
   if (!window) return;                      // made when an app first needs it: the hook below comes back
-  keys = window.layer();
+  const layer = keys = window.layer();
   for (const [path, value] of [["transform.scale", travel() / W], ["transform.translation.x", (left() ? -1 : 1) * MARGIN / 2]]) {
     const a = cls("CABasicAnimation").call("animationWithKeyPath:", path);
     a.call("setFromValue:", value);
     a.call("setToValue:", value);
     a.call("setDuration:", 1e9);
     a.call("setRemovedOnCompletion:", false);
-    keys.call("addAnimation:forKey:", a, "pullover." + path);
+    layer.call("addAnimation:forKey:", a, "pullover." + path);
   }
-  whenGone(keys, "removeAllAnimations", 0);
+  whenGone(layer, "removeAllAnimations", 0);
+  if (!hosted) { keys = layer; unfitKeyboard(); }             // closed in the meantime
 }
 function unfitKeyboard() {
   if (!keys || hosted) return;
-  for (const path of ["transform.scale", "transform.translation.x"]) keys.call("removeAnimationForKey:", "pullover." + path);
+  const layer = keys;
   keys = null;
+  for (const path of ["transform.scale", "transform.translation.x"]) layer.call("removeAnimationForKey:", "pullover." + path);
+  if (hosted) fitKeyboard();                                  // opened in the meantime
 }
 hook("SBInputUISceneController", "scenePresenter:didPresentScene:", (self, orig, presenter, scene) => {
   orig();
@@ -123,12 +140,12 @@ function sceneOf(app) {
 function host(app, scene) {
   const forward = !scene.settings().isForeground();
   if (forward) setForeground(scene, true);
-  const presenter = scene.uiPresentationManager().call("createPresenterWithIdentifier:", "com.johndie.pullover");
+  const presenter = scene.uiPresentationManager().call("createPresenterWithIdentifier:", "com.johndie.pullover." + ++made);    // SpringBoard ends if a name is in use
   if (!presenter) { if (forward) setForeground(scene, false); return false; }
   hosted = { app, presenter, scene, forward, view: null, keyboard: null };
   presenter.activate();
   const view = hosted.view = presenter.presentationView();
-  if (!view) { stopHosting(); return false; }
+  if (!view) { unhost(); return false; }
   if (has(view, "setCurrentPresentationContext:")) {          // what modifyPresentationContext: does with its block's result
     const context = presenter.presentationContext().mutableCopy();
     context.call("setAppearanceStyle:", 2);                   // live content, not a snapshot
@@ -143,7 +160,7 @@ function host(app, scene) {
   ui.content.addSubview_(view);
   const h = hosted;
   after(SETTLE, () => reveal(h, SETTLE));
-  if (open) takeKeyboard();
+  if (open && !h.keyboard) takeKeyboard();
   return true;
 }
 // The view is black until the app has drawn its first frame. contentState 2 = ready.
@@ -166,18 +183,19 @@ function say(text) { ui.message.setText_(text); ui.message.setHidden_(false); ui
 function waitForScene(app, id, attempt) {
   if (id !== openId || !(open || drag) || hosted) return;
   const scene = sceneOf(app);
+  if (id !== openId) return;                // closed, or let go, while it was looking
   if (scene && focusTarget(scene) && host(app, scene)) return;
   if (attempt === 0) cls("UIApplication").sharedApplication().call("launchApplicationWithIdentifier:suspended:", app, true);
   if (attempt >= 20) { log(app, scene ? "has a scene but no process" : "has no scene"); say("This app did not start. Open it once, then pull it over."); return; }
-  id = openId;                              // host() ends the wait when it fails half way
-  after(0.3, () => waitForScene(app, id, attempt + 1));
+  after(0.3, () => inTurn(() => waitForScene(app, id, attempt + 1)));
 }
 function beginHosting() {
-  if (hosted) return;
+  if (hosted && !steps.length) return;
   ui.message.setHidden_(true); ui.symbol.setHidden_(true);
   if (frontApp === pinned) return say("This app is already open on screen, so it can't be pulled over right now.");
   ui.spinner.startAnimating();
-  waitForScene(pinned, ++openId, 0);
+  const app = pinned, id = ++openId;
+  inTurn(() => waitForScene(app, id, 0));
 }
 
 // ---- moving ----
