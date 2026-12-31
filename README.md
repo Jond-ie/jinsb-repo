@@ -67,6 +67,16 @@ Apps bounce as they open and close. The original is by [Jake James](https://gith
 
 If you close jinsb, the bounce stays until the next respring. I tested it on an iPhone 17e with iOS 27.0.1.
 
+## No Home Bar
+
+Hides the home indicator in apps and on the Lock Screen. Swiping up still works.
+
+If you close jinsb, bars that are already hidden can stay hidden until the next respring. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## CleanLock
+
+Hides the flashlight and camera buttons on the Lock Screen. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Contributing
 
 I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.
