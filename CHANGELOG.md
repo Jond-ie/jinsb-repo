@@ -1,5 +1,13 @@
 # Changelog
 
+## Icon Shapes 1.0.3
+
+First release. It cuts your app icons to one of nine shapes from Android. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## PullOver Pro 1.1.2
+
+The handle now moves above the keyboard. In 1.1.1 it stayed where it was. I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Edge Launcher 1.1.1
 
 First release. Pull or hold the handle at the edge of the screen, slide to an app and let go to open it. The idea is from InstaLauncher by Jonathan Winger-Lang. I tested it on an iPhone 17e with iOS 27.0.1.

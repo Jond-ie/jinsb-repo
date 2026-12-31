@@ -5,7 +5,7 @@
 // closed (only the handle on screen) and open. Every message to SpringBoard takes about a millisecond, so a drag
 // sends as few as it can.
 
-const VERSION = "1.1.1";
+const VERSION = "1.1.2";
 const MARGIN = 50;                          // what stays visible of the screen beside an open app
 const HANDLE = [80, 34];                    // its last 30 points are off the edge
 const ROW = HANDLE[1];                      // QuickSwitch: one app
@@ -402,16 +402,26 @@ function settle() {
   if (!ui || open || menu || drag || placeFor(handleY) === shownY) return;
   animate(0.25, 2, () => placeHandle(handleY));
 }
-// SpringBoard is told about the keyboard of every app. One that floats or has only its bar left is nothing to avoid.
-hook("SBKeyboardHomeAffordanceController", "_keyboardWillChangeFrame:", (self, orig, note) => {
+// The keyboard arbiter runs in SpringBoard and is told about the keyboard of every app. The app switcher gets a frame for
+// some of them too. A keyboard that floats or has only its bar left is nothing to avoid.
+const heard = {};
+function keyboardAt(source, up, frame) {
+  const [, , w, h] = frame || [0, 0, 0, 0];
+  if (!heard[source]) { heard[source] = true; log("PullOver Pro: keyboard from the", source + ",", up ? "up" : "down", (frame || []).map(Math.round).join(" ")); }
+  if (!ui || !on || !pref("aboveKeyboard")) return;
+  keyTop = up && !landscape && w >= W - 1 && h > 100 && h < H - 100 ? H - h : null;
+  settle();
+}
+hook("_UIKeyboardArbiterClientInputDestination", "_didHandleKeyboardClientChange:shouldConsiderSnapshottingKeyboard:isLocalEvent:", (self, orig, info) => {
+  const handled = orig();
+  try { if (info) keyboardAt("arbiter", !!info.keyboardOnScreen() && !info.isFloating(), info.keyboardPosition()); } catch (e) { log("PullOver Pro: keyboard", String(e)); }
+  return handled;
+});
+hook("SBFluidSwitcherViewController", "_handleKeyboardFrameWillChange:", (self, orig, note) => {
   orig();
   try {
-    if (!ui || !on || !pref("aboveKeyboard")) return;
     const value = note.call("valueForKeyPath:", "userInfo.UIKeyboardFrameEndUserInfoKey"), frame = !value || Array.isArray(value) ? value : value.CGRectValue();
-    if (!frame) return;
-    const [, y, w, h] = frame;
-    keyTop = !landscape && w >= W - 1 && h > 100 && y < H - 100 && y + h >= H - 1 ? y : null;
-    settle();
+    if (frame) keyboardAt("switcher", frame[1] < H - 100 && frame[1] + frame[3] >= H - 1, frame);
   } catch (e) { log("PullOver Pro: keyboard", String(e)); }
 });
 function shapeHandle() {                    // for this side and state

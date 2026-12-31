@@ -126,6 +126,14 @@ Double tap an empty spot on the Home Screen to lock the phone. I tested it on an
 
 Removes the App Library page after the last Home Screen page. I tested it on an iPhone 17e with iOS 27.0.1.
 
+## Icon Shapes
+
+Cuts your app icons to another shape: Circle, Squircle, 4-Sided Cookie, 7-Sided Cookie, Pebble, Teardrop, Arch, Vessel or Octagon. Folders and widgets stay as they are.
+
+iOS's glass edge can still show where the shape touches the side of the icon. **Remove the Glass Edge** cuts it off, which makes the icons slightly smaller.
+
+The shapes are from Android and [LineageOS](https://lineageos.org). I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## Contributing
 
 I want other people to work on these too, Triggr Lite most of all. Add an action or a trigger, fix something, or tell me what's missing. You don't need to know Theos. Each tweak is one JavaScript file, and [CONTRIBUTING.md](CONTRIBUTING.md) shows where things go and how to run it on your phone.
@@ -142,4 +150,4 @@ For jailbroken iPhones, the full versions are in [my Sileo repo](https://jond-ie
 
 ## License
 
-[GPL-3.0](LICENSE). PullOver Pro is copyright c1d3r (Will Smillie), with changes by Jond_ie.
+[GPL-3.0](LICENSE). PullOver Pro is copyright c1d3r (Will Smillie), with changes by Jond_ie. The shapes in Icon Shapes are from the Android Open Source Project and LineageOS, under the [Apache License 2.0](LICENSE-APACHE).
