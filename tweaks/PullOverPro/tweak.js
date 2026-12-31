@@ -5,7 +5,7 @@
 // closed (only the handle on screen) and open. Every message to SpringBoard takes about a millisecond, so a drag
 // sends as few as it can.
 
-const VERSION = "1.0.6";
+const VERSION = "1.0.7";
 const MARGIN = 50;                          // what stays visible of the screen beside an open app
 const HANDLE = [80, 34];                    // its last 30 points are off the edge
 const ROW = HANDLE[1];                      // QuickSwitch: one app
@@ -133,23 +133,38 @@ function host(app, scene) {
     const context = presenter.presentationContext().mutableCopy();
     context.call("setAppearanceStyle:", 2);                   // live content, not a snapshot
     context.call("setBackgroundColorWhileNotHosting:", color("clearColor"));
+    context.call("setBackgroundColorWhileHosting:", color("clearColor"));
     view.call("setCurrentPresentationContext:", context);
   }
   const scale = travel() / W;
   view.call("setTransform:", [scale, 0, 0, scale, 0, 0]);
   view.call("setFrame:", [0, 0, travel(), H * scale]);
+  view.call("setAlpha:", 0);
   ui.content.addSubview_(view);
+  const h = hosted;
+  after(SETTLE, () => reveal(h, SETTLE));
+  if (open) takeKeyboard();
+  return true;
+}
+// The view is black until the app has drawn its first frame. contentState 2 = ready.
+const SETTLE = 0.08, GIVE_UP = 1.5;
+function reveal(h, waited) {
+  if (h !== hosted) return;
+  if (waited < GIVE_UP && h.scene.contentState() !== 2) { after(0.03, () => reveal(h, waited + 0.03)); return; }
   ui.spinner.stopAnimating();
-  hosted.keyboard = lockKeyboard(scene);
+  animate(0.15, 2, () => h.view.call("setAlpha:", 1));
+}
+// Not before the app is open: while it is being dragged, the keyboard still belongs to the app behind it.
+function takeKeyboard() {
+  hosted.keyboard = lockKeyboard(hosted.scene);
   fitKeyboard();
   const id = openId;
   after(1, () => { if (id === openId) fitKeyboard(); });      // the focus moves a little later
-  return true;
 }
 function say(text) { ui.message.setText_(text); ui.message.setHidden_(false); ui.symbol.setHidden_(false); ui.spinner.stopAnimating(); }
 // An app that is not running has no scene, or an old one without a process: start it and look for up to 6 seconds.
 function waitForScene(app, id, attempt) {
-  if (id !== openId || !open || hosted) return;
+  if (id !== openId || !(open || drag) || hosted) return;
   const scene = sceneOf(app);
   if (scene && focusTarget(scene) && host(app, scene)) return;
   if (attempt === 0) cls("UIApplication").sharedApplication().call("launchApplicationWithIdentifier:suspended:", app, true);
@@ -188,7 +203,7 @@ function show() {
   setNubbed(false);
   open = true;
   animate(0.3, 2, () => move(1));
-  if (hosted && !hosted.keyboard) hosted.keyboard = lockKeyboard(hosted.scene);       // opened again while it was closing
+  if (hosted && !hosted.keyboard) takeKeyboard();             // loaded during the drag, or opened again while closing
   beginHosting();
 }
 function close() {
@@ -508,7 +523,14 @@ function panned(recognizer) {
   }
   const toward = left() ? 1 : -1, pulled = moved[0] * toward, progress = clamp((open ? 1 : 0) + pulled / travel(), 0, 1);
   if (!open && pulled < -8) setNubbed(true); else if (pulled > 0) setNubbed(false);
-  if (!ended && !cancelled) { move(progress); return true; }
+  if (!ended && !cancelled) {
+    move(progress);
+    if (!open && !drag.loading && pulled > 8) {               // ready by the time it is let go
+      drag.loading = true;
+      after(0.01, () => { if (open || drag) beginHosting(); });                 // not in here, the drag would stutter
+    }
+    return true;
+  }
   drag = null;
   const speed = recognizer.call("velocityInView:", ui.window)[0] * toward;
   if (cancelled ? open : Math.abs(speed) > 300 ? speed > 0 : progress > 0.5) show(); else close();

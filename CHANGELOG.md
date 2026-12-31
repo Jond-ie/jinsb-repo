@@ -1,5 +1,12 @@
 # Changelog
 
+## PullOver Pro 1.0.7
+
+- Fixed: the app flashed black for a moment each time you pulled it over. It was shown before it had drawn anything.
+- The app starts loading as you pull, not when you let go.
+
+I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## FaceSkip 1.0.0
 
 First jinsb version, for iOS 27.0 to 27.2.1. I tested it on an iPhone 17e with iOS 27.0.1.
