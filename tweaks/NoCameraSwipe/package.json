@@ -4,5 +4,5 @@
   "version": "1.0.0",
   "author": "Jond_ie",
   "section": "Lock Screen",
-  "description": "Swiping on the Lock Screen no longer opens the camera. The camera button still works."
+  "description": "Stops the Lock Screen swipe from opening the camera. The camera button still works."
 }

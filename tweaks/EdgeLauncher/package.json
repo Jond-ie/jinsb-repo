@@ -1,0 +1,54 @@
+{
+  "id": "com.johndie.edgelauncher",
+  "name": "Edge Launcher",
+  "version": "1.1.1",
+  "author": "Jond_ie",
+  "section": "Apps",
+  "description": "Open apps from a handle at the edge of the screen, on the Home Screen or inside another app. Pull it, slide to an app and let go. Idea from InstaLauncher by Jonathan Winger-Lang.",
+  "prefs": [
+    {
+      "key": "side",
+      "title": "Side",
+      "kind": "choice",
+      "default": "Left",
+      "options": [
+        "Left",
+        "Right"
+      ]
+    },
+    {
+      "title": "Drag the handle up or down to move it. Tap it to keep the launcher open.",
+      "kind": "note"
+    },
+    {
+      "key": "handle",
+      "title": "Show the Handle",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "dock",
+      "title": "Dock Apps",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "recents",
+      "title": "Recent Apps",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "shrink",
+      "title": "Shrink the Handle When Idle",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "haptics",
+      "title": "Haptic Feedback",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "com.johndie.taptolock",
+  "name": "Tap to Lock",
+  "version": "1.0.0",
+  "author": "Jond_ie",
+  "section": "Home Screen",
+  "description": "Double tap an empty spot on the Home Screen to lock your phone.",
+  "prefs": []
+}

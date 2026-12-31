@@ -1,0 +1,9 @@
+{
+  "id": "com.johndie.noapplibrary",
+  "name": "No App Library",
+  "version": "1.0.0",
+  "author": "Jond_ie",
+  "section": "Home Screen",
+  "description": "No more App Library after your last Home Screen page.",
+  "prefs": []
+}

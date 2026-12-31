@@ -1,5 +1,29 @@
 # Changelog
 
+## Edge Launcher 1.1.1
+
+First release. Pull or hold the handle at the edge of the screen, slide to an app and let go to open it. The idea is from InstaLauncher by Jonathan Winger-Lang. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## Tap to Lock 1.0.0
+
+First release. Double tap an empty spot on the Home Screen to lock the phone. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No App Library 1.0.0
+
+First release. It removes the App Library page after the last Home Screen page. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## CleanLock 1.1.1
+
+It can also hide the time, the date and the status bar on the Lock Screen. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## PullOver Pro 1.1.1
+
+- The handle moves above the keyboard while you type. You can turn that off.
+- Favorites can be app names.
+- It also closes when you open the App Switcher.
+
+I tested it on an iPhone 17e with iOS 27.0.1.
+
 ## AppData 1.1.1
 
 First release. Hold an app icon or swipe up on it to see the app's details and folders, copy the bundle ID, change the badge, clear caches, or open its settings or App Store page. The idea is from AppData by Fouad Raheb. I tested it on an iPhone 17e with iOS 27.0.1.

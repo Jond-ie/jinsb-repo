@@ -42,7 +42,7 @@ function view(kind = "UIView", known = {}, state = {}) {
   }, known);
   return v;
 }
-function load(id, { classes = {}, views = {}, prefs = {} } = {}) {
+function load(id, { classes = {}, views = {}, prefs = {}, model = "test" } = {}) {
   const entry = JSON.parse(fs.readFileSync(path.join(dir, "repo.json"), "utf8")).packages.find(p => p.id === id);
   const pkg = JSON.parse(fs.readFileSync(path.join(dir, entry.file), "utf8"));
   const values = Object.fromEntries(pkg.prefs.map(p => [p.key, p.default]));
@@ -54,7 +54,7 @@ function load(id, { classes = {}, views = {}, prefs = {} } = {}) {
     cls: n => { const k = { ...stock, ...classes }[n]; return k ? obj(n, k) : null; }, views: n => views[n] || [],
     hook: (c, s, f) => { w.hooks[c + " " + s] = f; }, always: (c, s, v) => { w.fixed[s] = [v, true]; return t => { w.fixed[s][1] = t; }; },
     after: (s, f) => w.timers.push(f), every: (s, f) => { w.repeats.push(f); return () => {}; }, pref: k => values[k], onPrefs: f => { w.prefs = f; },
-    onSwitch: f => { w.turn = v => { f(v); w.run(); }; }, whenGone: (...a) => w.gone.push(a), log: (...a) => w.logs.push(a.join(" ")), device: { model: "test" },
+    onSwitch: f => { w.turn = v => { f(v); w.run(); }; }, whenGone: (...a) => w.gone.push(a), log: (...a) => w.logs.push(a.join(" ")), device: { model },
   };
   w.run = () => { for (let i = 0; w.timers.length; i++) { if (i > 500) throw new Error("endless timers"); w.timers.shift()(); } };
   w.set = (k, v) => { values[k] = v; w.prefs(); w.run(); };

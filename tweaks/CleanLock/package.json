@@ -1,8 +1,14 @@
 {
   "id": "com.johndie.cleanlock",
   "name": "CleanLock",
-  "version": "1.0.1",
+  "version": "1.1.1",
   "author": "Jond_ie",
   "section": "Lock Screen",
-  "description": "Hides the flashlight and camera buttons on the Lock Screen."
+  "description": "Hide the flashlight and camera buttons, the time, the date or the status bar on the Lock Screen. Each one has its own switch.",
+  "prefs": [
+    { "key": "buttons", "title": "Hide Flashlight and Camera", "kind": "switch", "default": true },
+    { "key": "time", "title": "Hide the Time", "kind": "switch", "default": false },
+    { "key": "date", "title": "Hide the Date", "kind": "switch", "default": false },
+    { "key": "status", "title": "Hide the Status Bar", "kind": "switch", "default": false }
+  ]
 }

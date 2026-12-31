@@ -49,7 +49,9 @@ Pull an app over the one you are using, from a handle at the edge of the screen.
 - **Hold the handle** for QuickSwitch, with your recent apps or favorites. Slide to an app and let go to pull it over, or drop it in the middle of the screen to open it full screen.
 - **Drag the handle up or down** to move it.
 
-It closes when you lock the phone, go home, or open Control Center or Notification Center. An app that is already on screen can't be pulled over. It doesn't work on iPhone Duo.
+The handle moves up while the keyboard is open, so it stays out of the way.
+
+It closes when you lock the phone, go home, or open the App Switcher, Control Center or Notification Center. An app that is already on screen can't be pulled over. It doesn't work on iPhone Duo.
 
 I tested it on an iPhone 17e with iOS 27.0.1.
 
@@ -75,7 +77,7 @@ If you close jinsb, bars that are already hidden can stay hidden until the next 
 
 ## CleanLock
 
-Hides the flashlight and camera buttons on the Lock Screen. I tested it on an iPhone 17e with iOS 27.0.1.
+Hides the flashlight and camera buttons on the Lock Screen. It can also hide the time, the date and the status bar. Each has its own switch. I tested it on an iPhone 17e with iOS 27.0.1.
 
 ## dotto+
 
@@ -86,6 +88,8 @@ The original is by ConorTheDev and Mirac, and this version is written from scrat
 ## Floating Dock
 
 The Home Screen dock, laid out like the one on an iPad. It holds up to six apps, then a divider, your recent apps and the App Library. You can choose how many recent apps it shows, or turn off the divider and the App Library.
+
+iOS only keeps four dock apps after a restart. If you had more, add the others again by hand.
 
 While you move icons, only your own dock apps are there. It stays on the Home Screen and doesn't show up in apps. The idea is from FloatingDockXVI by nahtedetihw, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
 
@@ -107,6 +111,20 @@ Hold an app icon and pick AppData, or swipe up on the icon. You can turn off eit
 - **App Settings, iPhone Storage and App Store Page** take you straight there.
 
 It can't offload or reset an app. The idea is from [AppData](https://github.com/FouadRaheb/AppData) by Fouad Raheb, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## Edge Launcher
+
+Opens apps from a handle at the edge of the screen, on the Home Screen and in apps. Pull or hold the handle, slide to an app and let go. Tap the handle to keep the launcher open, or drag it up or down to move it.
+
+It shows your dock apps and recent apps. You can turn off either one, or put the handle on the right. It hides in landscape. The idea is from InstaLauncher by Jonathan Winger-Lang, and this version is written from scratch. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## Tap to Lock
+
+Double tap an empty spot on the Home Screen to lock the phone. I tested it on an iPhone 17e with iOS 27.0.1.
+
+## No App Library
+
+Removes the App Library page after the last Home Screen page. I tested it on an iPhone 17e with iOS 27.0.1.
 
 ## Contributing
 

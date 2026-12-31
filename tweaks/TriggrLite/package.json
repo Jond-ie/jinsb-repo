@@ -4,7 +4,7 @@
   "version": "1.0.6",
   "author": "Jond_ie",
   "section": "System",
-  "description": "Assign actions to the Action, lock and volume buttons.",
+  "description": "Pick what the Action, lock and volume buttons do. Works with single, double and long presses.",
   "prefs": [
     { "key": "actionPress", "title": "Action button", "kind": "choice", "default": "None", "options": "ACTIONS" },
     { "key": "actionDouble", "title": "Action button, twice", "kind": "choice", "default": "None", "options": "ACTIONS" },
